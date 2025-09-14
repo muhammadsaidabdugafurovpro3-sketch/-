@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Моя визитка</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Пропустить к содержанию</a>
+
+  <header class="hero" data-reveal>
+    <div class="container hero__wrap">
+      <img class="hero__avatar" src="avatar.jpg" alt="Моё фото" />
+      <div>
+        <h1 class="hero__title">Привет, я Азиза</h1>
+        <p class="hero__subtitle">Я ученица 8 "Д" класса</p>
+        <nav class="hero__actions" aria-label="Быстрые ссылки">
+          <a class="btn" href="#about">Обо мне</a>
+          <a class="btn btn--ghost" href="#contacts">Контакты</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="about" class="section" data-reveal>
+      <div class="container">
+        <h2>Обо мне</h2>
+        <p>
+          Я ученица 8 "Д". Я люблю учить языки такие как:
+        </p>
+
+        <div class="cards">
+          <article class="card" data-reveal>
+            <h3>Языки</h3>
+            <ul class="tags">
+              <li>Английский</li><li>Русский</li><li>Узбекский</li><li>Китайский</li>
+            </ul>
+          </article>
+          <article class="card" data-reveal>
+            <h3>Что я делаю в свободное время</h3>
+            <p>Читаю книги, смотрю аниме на другом языке, делаю уроки и гуляю с друзьями.</p>
+          </article>
+          <article class="card" data-reveal></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts" class="section section--alt" data-reveal>
+      <div class="container">
+        <h2>Контакты</h2>
+        <div class="grid-2">
+          <ul class="list">
+            <li><strong>Email:</strong> <a href="mailto:n81529657@gmail.com">n81529657@gmail.com</a></li>
+            <li><strong>Telegram:</strong> <a href="https://t.me/I_love_Livon">@I_love_Livon</a></li>
+          </ul>
+          <form class="form" aria-label="Форма связи" onsubmit="alert('Сообщение отправлено'); return false;">
+            <label>
+              <span>Имя</span>
+              <input type="text" name="name" required />
+            </label>
+            <label>
+              <span>Email</span>
+              <input type="email" name="email" required />
+            </label>
+            <label>
+              <span>Сообщение</span>
+              <textarea name="message" rows="4" required></textarea>
+            </label>
+            <button class="btn" type="submit">Отправить</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-reveal>
+    <div class="container">
+      <p>&copy; 2025 Азиза. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Плавное появление блоков при скролле
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    },{threshold:.12});
+    document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el));
+  </script>
+</body>
+</html>
+
